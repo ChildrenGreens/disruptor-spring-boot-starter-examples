@@ -1,0 +1,33 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: multi-ring-example
+  # Disruptor 多环配置
+  # 不同的环可以有不同的配置，适用于不同的业务场景
+  disruptor:
+    enabled: true
+    rings:
+      # 订单环 - 高吞吐量配置
+      order-ring:
+        buffer-size: 2048
+        producer-type: MULTI
+        wait-strategy: YIELDING  # 高吞吐量场景使用 YIELDING
+
+      # 支付环 - 低延迟配置
+      payment-ring:
+        buffer-size: 1024
+        producer-type: SINGLE    # 单生产者场景
+        wait-strategy: BUSY_SPIN # 最低延迟，但 CPU 消耗高
+
+      # 通知环 - 平衡配置
+      notification-ring:
+        buffer-size: 4096        # 通知量可能较大
+        producer-type: MULTI
+        wait-strategy: BLOCKING  # 平衡 CPU 和延迟
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

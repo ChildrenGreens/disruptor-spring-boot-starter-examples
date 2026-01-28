@@ -1,0 +1,42 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: exception-handler-example
+  # Disruptor 异常处理配置
+  disruptor:
+    enabled: true
+    rings:
+      # LOG_AND_CONTINUE 策略 - 记录日志并继续
+      log-continue-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+        exception-handler: LOG_AND_CONTINUE
+
+      # LOG_AND_HALT 策略 - 记录日志并停止
+      log-halt-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+        exception-handler: LOG_AND_HALT
+
+      # IGNORE 策略 - 忽略异常
+      ignore-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+        exception-handler: LOG_AND_CONTINUE
+
+      # 自定义异常处理器
+      custom-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

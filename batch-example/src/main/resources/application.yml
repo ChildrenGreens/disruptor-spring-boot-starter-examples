@@ -1,0 +1,34 @@
+server:
+  port: 8084
+
+spring:
+
+  application:
+    name: batch-example
+  # Disruptor 批处理配置
+  disruptor:
+    enabled: true
+    rings:
+      # 日志环 - 用于批处理
+      log-ring:
+        buffer-size: 4096
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+      # 数据环 - 用于批处理
+      data-ring:
+        buffer-size: 2048
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+      # 单条处理环 - 用于对比
+      single-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

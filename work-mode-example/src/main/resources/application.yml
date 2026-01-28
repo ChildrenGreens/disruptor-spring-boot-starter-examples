@@ -1,0 +1,29 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: work-mode-example
+  # Disruptor 工作模式配置
+  disruptor:
+    enabled: true
+    rings:
+      # 广播环 - 用于 MODE_HANDLER（广播模式）
+      # 每个订阅者都会收到所有事件
+      broadcast-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+      # 工作者环 - 用于 MODE_WORKER（竞争消费模式）
+      # 多个工作者竞争消费事件，每个事件只被一个工作者处理
+      worker-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: YIELDING
+
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

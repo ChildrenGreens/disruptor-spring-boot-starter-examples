@@ -1,0 +1,45 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: observability-example
+  # Disruptor 配置
+  disruptor:
+    enabled: true
+    # 启用指标收集
+    metrics:
+      enabled: true
+    rings:
+      # 监控测试环
+      monitor-ring:
+        buffer-size: 2048
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+      # 慢处理环（用于演示积压监控）
+      slow-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,disruptor
+  endpoint:
+    health:
+      show-details: always
+    disruptor:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

@@ -1,0 +1,34 @@
+server:
+  port: 8088
+  # 启用优雅关闭
+  shutdown: graceful
+
+spring:
+  application:
+    name: graceful-shutdown-example
+  # Spring 优雅关闭配置
+  lifecycle:
+    timeout-per-shutdown-phase: 60s
+  # Disruptor 优雅关闭配置
+  disruptor:
+    enabled: true
+    rings:
+      # DRAIN 策略环 - 关闭时等待所有事件处理完成
+      drain-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+      # HALT 策略环 - 关闭时立即停止
+      halt-ring:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+    shutdown-strategy: drain
+    shutdown-timeout: 30s
+
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

@@ -1,0 +1,18 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: basic-example
+  disruptor:
+    enabled: true
+    rings:
+      default:
+        buffer-size: 1024
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG

@@ -1,0 +1,56 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: wait-strategy-example
+  # Disruptor 等待策略配置
+  # 不同的等待策略有不同的性能特点
+  disruptor:
+    enabled: true
+    rings:
+      # BLOCKING 策略
+      # 使用锁和条件变量等待
+      # 优点：CPU 使用率低
+      # 缺点：延迟较高
+      # 适用：CPU 资源有限的场景
+      blocking-ring:
+        buffer-size: 4096
+        producer-type: MULTI
+        wait-strategy: BLOCKING
+
+      # YIELDING 策略
+      # 使用 Thread.yield() 让出 CPU
+      # 优点：高吞吐量
+      # 缺点：需要更多 CPU 资源
+      # 适用：高吞吐量场景
+      yielding-ring:
+        buffer-size: 4096
+        producer-type: MULTI
+        wait-strategy: YIELDING
+
+      # BUSY_SPIN 策略
+      # 忙等待，不让出 CPU
+      # 优点：最低延迟
+      # 缺点：CPU 使用率最高
+      # 适用：超低延迟、有专用 CPU 核心的场景
+      busyspin-ring:
+        buffer-size: 4096
+        producer-type: MULTI
+        wait-strategy: BUSY_SPIN
+
+      # SLEEPING 策略
+      # 使用 sleep 等待
+      # 优点：平衡 CPU 使用和延迟
+      # 缺点：延迟可能不稳定
+      # 适用：普通业务场景
+      sleeping-ring:
+        buffer-size: 4096
+        producer-type: MULTI
+        wait-strategy: SLEEPING
+
+
+
+logging:
+  level:
+    com.childrengreens: DEBUG
